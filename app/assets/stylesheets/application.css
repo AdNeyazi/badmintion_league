@@ -1,0 +1,289 @@
+/* Badminton League — simple, readable defaults */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #f6f7f9;
+}
+
+.container {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.site-header {
+  background: #0f5132;
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.125rem;
+}
+
+.brand:hover {
+  text-decoration: underline;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.nav-links a {
+  color: #d8f0e4;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.nav-highlight {
+  font-weight: 600;
+  color: #fff !important;
+}
+
+.link-button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.lede {
+  color: #444;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.empty-state {
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px dashed #c5cbd3;
+  border-radius: 8px;
+  color: #444;
+}
+
+.empty-state a {
+  color: #0f5132;
+  font-weight: 600;
+}
+
+.flash {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.flash-notice {
+  background: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+}
+
+.flash-alert {
+  background: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e2e5ea;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #ebeef2;
+}
+
+.data-table th {
+  background: #f0f2f5;
+  font-weight: 600;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.player-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.player-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #e2e5ea;
+}
+
+.player-name {
+  font-weight: 500;
+}
+
+.button {
+  display: inline-block;
+  background: #0f5132;
+  color: #fff !important;
+  text-decoration: none;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #0a3d26;
+}
+
+.button-secondary {
+  background: #fff;
+  color: #842029 !important;
+  border: 1px solid #e2a4a9;
+}
+
+.button-secondary:hover {
+  background: #fff5f5;
+}
+
+.stacked-form .field {
+  margin-bottom: 1rem;
+}
+
+.stacked-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.stacked-form input[type="text"],
+.stacked-form input[type="email"],
+.stacked-form input[type="password"],
+.stacked-form select {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #c5cbd3;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.stacked-form .actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.cancel-link {
+  color: #444;
+}
+
+.form-errors {
+  background: #f8d7da;
+  color: #842029;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.form-errors h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.form-errors ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* Devise forms */
+form .field {
+  margin-bottom: 1rem;
+}
+
+form .actions {
+  margin-top: 1rem;
+}
+
+form input[type="email"],
+form input[type="password"] {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #c5cbd3;
+  border-radius: 6px;
+  font: inherit;
+}
+
+form input[type="submit"] {
+  background: #0f5132;
+  color: #fff;
+  border: none;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+  background: #0a3d26;
+}

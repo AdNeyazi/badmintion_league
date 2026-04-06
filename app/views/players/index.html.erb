@@ -1,0 +1,19 @@
+<% content_for :title, "Players — Badminton League" %>
+
+<h1>Players</h1>
+
+<p><%= link_to "Add a player", new_player_path, class: "button" %></p>
+
+<% if @players.empty? %>
+  <p class="empty-state">You have not added any players yet.</p>
+<% else %>
+  <ul class="player-list">
+    <% @players.each do |player| %>
+      <li>
+        <span class="player-name"><%= player.name %></span>
+        <%= button_to "Remove", player_path(player), method: :delete, class: "button button-secondary",
+              form: { data: { turbo_confirm: "Remove #{player.name}?" } } %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

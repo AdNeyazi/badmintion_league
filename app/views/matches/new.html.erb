@@ -1,0 +1,43 @@
+<% content_for :title, "Log match — Badminton League" %>
+
+<h1>Record a match</h1>
+
+<% if @players.size < 2 %>
+  <p class="empty-state">You need at least two players. <%= link_to "Add players", new_player_path %> first.</p>
+<% else %>
+  <%= form_with model: @match, url: matches_path, class: "stacked-form" do |f| %>
+    <% if @match.errors.any? %>
+      <div class="form-errors" role="alert">
+        <h2><%= pluralize(@match.errors.count, "error") %> prevented saving:</h2>
+        <ul>
+          <% @match.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= label_tag "match_winner_id", "Winner" %>
+      <%= select_tag "match[winner_id]",
+            options_from_collection_for_select(@players, :id, :name, @match.winner_id),
+            include_blank: "Select winner",
+            id: "match_winner_id",
+            required: true %>
+    </div>
+
+    <div class="field">
+      <%= label_tag "match_loser_id", "Loser" %>
+      <%= select_tag "match[loser_id]",
+            options_from_collection_for_select(@players, :id, :name, @match.loser_id),
+            include_blank: "Select loser",
+            id: "match_loser_id",
+            required: true %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Save match", class: "button" %>
+      <%= link_to "Cancel", matches_path, class: "cancel-link" %>
+    </div>
+  <% end %>
+<% end %>

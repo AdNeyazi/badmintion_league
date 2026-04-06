@@ -1,0 +1,26 @@
+<% content_for :title, "New player — Badminton League" %>
+
+<h1>Add a player</h1>
+
+<%= form_with model: @player, url: players_path, class: "stacked-form" do |f| %>
+  <% if @player.errors.any? %>
+    <div class="form-errors" role="alert">
+      <h2><%= pluralize(@player.errors.count, "error") %> prevented saving:</h2>
+      <ul>
+        <% @player.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :name %>
+    <%= f.text_field :name, required: true, autofocus: true, autocomplete: "off" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Add player", class: "button" %>
+    <%= link_to "Cancel", players_path, class: "cancel-link" %>
+  </div>
+<% end %>
